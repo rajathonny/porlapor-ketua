@@ -171,4 +171,14 @@
   .metaGrid {
     grid-template-columns: 1fr;
   }
+
+  .supportBox {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .navActions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

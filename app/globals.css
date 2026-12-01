@@ -174,7 +174,7 @@ code {
 
 .main-content {
   flex: 1;
-  padding-block: var(--space-8);
+  padding-block: var(--space-5);
 }
 
 .sr-only {
@@ -192,5 +192,9 @@ code {
 @media (min-width: 768px) {
   .container {
     padding-inline: var(--space-6);
+  }
+
+  .main-content {
+    padding-block: var(--space-8);
   }
 }

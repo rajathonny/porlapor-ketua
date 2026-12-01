@@ -184,4 +184,15 @@
   .twoCols {
     grid-template-columns: 1fr;
   }
+
+  .formFooter {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .submitBtn,
+  .secondaryBtn {
+    width: 100%;
+    min-height: 44px;
+  }
 }
