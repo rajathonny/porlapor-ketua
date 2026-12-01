@@ -1,0 +1,205 @@
+.hero {
+  background: linear-gradient(135deg, #0f2942 0%, #163d68 60%, #1d4ed8 100%);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: var(--space-8) var(--space-6);
+  box-shadow: var(--shadow-md);
+  margin-bottom: var(--space-8);
+}
+
+.heroContent {
+  max-width: 720px;
+}
+
+.heroEyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #bfdbfe;
+  margin-bottom: var(--space-3);
+}
+
+.heroTitle {
+  color: #ffffff;
+  margin-bottom: var(--space-3);
+}
+
+.heroText {
+  color: #e2e8f0;
+  font-size: 1rem;
+  margin-bottom: var(--space-6);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.btnPrimary,
+.btnSecondary,
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btnPrimary {
+  background-color: #ffffff;
+  color: var(--color-primary);
+}
+
+.btnPrimary:hover {
+  background-color: #f1f5f9;
+}
+
+.btnSecondary {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+}
+
+.btnSecondary:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.btnGhost {
+  color: #dbeafe;
+  padding-inline: var(--space-3);
+}
+
+.btnGhost:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.statsSection {
+  margin-bottom: var(--space-10);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+  flex-wrap: wrap;
+}
+
+.sectionSubtitle {
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.statCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.statCard:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.statBaru {
+  border-top-color: #d97706;
+}
+
+.statDiproses {
+  border-top-color: #2563eb;
+}
+
+.statSelesai {
+  border-top-color: #16a34a;
+}
+
+.statLabel {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.statValue {
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--color-text);
+}
+
+.statHint {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.recentSection {
+  margin-bottom: var(--space-4);
+}
+
+.viewAllLink {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.viewAllLink:hover {
+  text-decoration: underline;
+}
+
+.reportGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.emptyBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-8);
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reportGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,37 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.baru {
+  background-color: var(--status-baru-bg);
+  color: var(--status-baru-text);
+  border-color: var(--status-baru-border);
+}
+
+.diproses {
+  background-color: var(--status-diproses-bg);
+  color: var(--status-diproses-text);
+  border-color: var(--status-diproses-border);
+}
+
+.selesai {
+  background-color: var(--status-selesai-bg);
+  color: var(--status-selesai-text);
+  border-color: var(--status-selesai-border);
+}
