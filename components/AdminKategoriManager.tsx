@@ -6,6 +6,7 @@ import {
   deleteKategoriAction,
   type KategoriActionState,
 } from "@/app/admin/actions";
+import Alert from "@/components/Alert";
 import type { Kategori } from "@/lib/types";
 import styles from "@/app/admin/kategori/page.module.css";
 
@@ -69,15 +70,9 @@ export default function AdminKategoriManager({
 
         <form action={createFormAction} className={styles.form} noValidate>
           {createState.message && (
-            <div
-              role="alert"
-              aria-live="polite"
-              className={
-                createState.success ? styles.alertSuccess : styles.alertError
-              }
-            >
+            <Alert variant={createState.success ? "success" : "error"}>
               {createState.message}
-            </div>
+            </Alert>
           )}
 
           <div className={styles.fieldGroup}>

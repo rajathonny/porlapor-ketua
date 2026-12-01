@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Alert from "@/components/Alert";
 import ReportCard from "@/components/ReportCard";
 import { getLaporanByKode } from "@/lib/data";
 import { isValidKodeFormat, normalizeTrackKode } from "@/lib/validation";
@@ -55,17 +56,17 @@ export default async function LacakPage({ searchParams }: LacakPageProps) {
         </div>
 
         {rawInput && !isValidQuery && (
-          <div className={styles.alertWarning} role="status">
+          <Alert variant="warning">
             Format kode <strong>{rawInput}</strong> tidak dikenali. Gunakan
             format seperti <code>LP-0007</code> atau angka nomor laporan.
-          </div>
+          </Alert>
         )}
 
         {rawInput && isValidQuery && !laporan && (
-          <div className={styles.alertError} role="status">
+          <Alert variant="error">
             Laporan dengan kode <strong>{normalized}</strong> tidak ditemukan.
             Periksa kembali kode yang Anda terima saat mengirim laporan.
-          </div>
+          </Alert>
         )}
 
         {laporan && (

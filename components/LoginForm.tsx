@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { loginAction, type LoginActionState } from "@/app/login/actions";
+import Alert from "@/components/Alert";
 import styles from "@/app/login/page.module.css";
 
 const initialState: LoginActionState = {};
@@ -14,11 +15,7 @@ export default function LoginForm() {
 
   return (
     <form action={formAction} className={styles.form} noValidate>
-      {state.error && (
-        <div className={styles.alertError} role="alert" aria-live="polite">
-          {state.error}
-        </div>
-      )}
+      {state.error && <Alert variant="error">{state.error}</Alert>}
 
       <div className={styles.fieldGroup}>
         <label htmlFor="admin-password" className={styles.label}>

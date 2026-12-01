@@ -6,6 +6,7 @@ import {
   updateLaporanAction,
   type UpdateLaporanActionState,
 } from "@/app/admin/actions";
+import Alert from "@/components/Alert";
 import type { Laporan, StatusLaporan } from "@/lib/types";
 import { canTransitionStatus, STATUS_LABELS } from "@/lib/validation";
 import styles from "@/app/admin/laporan/[id]/page.module.css";
@@ -43,15 +44,9 @@ export default function AdminEditReportForm({
     <div className={styles.formsStack}>
       <form action={formAction} className={styles.form} noValidate>
         {state.message && (
-          <div
-            role="alert"
-            aria-live="polite"
-            className={
-              state.success ? styles.alertSuccess : styles.alertError
-            }
-          >
+          <Alert variant={state.success ? "success" : "error"}>
             {state.message}
-          </div>
+          </Alert>
         )}
 
         <div className={styles.fieldGroup}>

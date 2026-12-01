@@ -6,6 +6,7 @@ import {
   createLaporanAction,
   type LaporActionState,
 } from "@/app/lapor/actions";
+import Alert from "@/components/Alert";
 import type { Kategori } from "@/lib/types";
 import styles from "@/app/lapor/page.module.css";
 
@@ -61,9 +62,7 @@ export default function LaporForm({ categories }: LaporFormProps) {
   return (
     <form action={formAction} className={styles.form} noValidate>
       {state.message && !state.success && (
-        <div className={styles.formAlert} role="alert" aria-live="polite">
-          {state.message}
-        </div>
+        <Alert variant="error">{state.message}</Alert>
       )}
 
       <div className={styles.fieldGroup}>

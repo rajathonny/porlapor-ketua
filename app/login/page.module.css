@@ -35,16 +35,6 @@
   gap: var(--space-4);
 }
 
-.alertError {
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-danger-bg);
-  border: 1px solid var(--color-danger-border);
-  color: var(--color-danger-text);
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
 .fieldGroup {
   display: flex;
   flex-direction: column;
