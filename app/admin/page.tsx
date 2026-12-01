@@ -1,5 +1,6 @@
 import Link from "next/link";
 import AdminNav from "@/components/AdminNav";
+import EmptyState from "@/components/EmptyState";
 import StatusBadge from "@/components/StatusBadge";
 import { requireAdminPage } from "@/lib/auth";
 import { getFilteredLaporan, getLaporanCounts } from "@/lib/data";
@@ -38,9 +39,10 @@ export default async function AdminDashboardPage() {
       </header>
 
       {reports.length === 0 ? (
-        <div className={styles.emptyBox}>
-          <p>Belum ada laporan kerusakan yang masuk.</p>
-        </div>
+        <EmptyState
+          title="Belum Ada Laporan Masuk"
+          description="Laporan kerusakan dari warga sekolah akan muncul di halaman ini."
+        />
       ) : (
         <div className={styles.tableWrapper}>
           <table className={styles.table}>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import EmptyState from "@/components/EmptyState";
 import LaporanFilters from "@/components/LaporanFilters";
 import ReportCard from "@/components/ReportCard";
 import { getAllKategori, getFilteredLaporan } from "@/lib/data";
@@ -55,15 +56,12 @@ export default async function LaporanListPage({
       </p>
 
       {reports.length === 0 ? (
-        <div className={styles.emptyBox}>
-          <h2>Tidak Ada Laporan yang Cocok</h2>
-          <p>
-            Coba ubah filter kategori, status, atau kata kunci pencarian Anda.
-          </p>
-          <Link href="/laporan" className={styles.resetLink}>
-            Tampilkan Semua Laporan
-          </Link>
-        </div>
+        <EmptyState
+          title="Tidak Ada Laporan yang Cocok"
+          description="Coba ubah filter kategori, status, atau kata kunci pencarian Anda."
+          actionHref="/laporan"
+          actionLabel="Tampilkan Semua Laporan"
+        />
       ) : (
         <div className={styles.grid}>
           {reports.map((laporan) => (

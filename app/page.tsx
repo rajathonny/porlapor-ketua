@@ -1,4 +1,5 @@
 import Link from "next/link";
+import EmptyState from "@/components/EmptyState";
 import ReportCard from "@/components/ReportCard";
 import { getLaporanCounts, getRecentLaporan } from "@/lib/data";
 import styles from "./page.module.css";
@@ -101,12 +102,12 @@ export default async function HomePage() {
         </div>
 
         {recentReports.length === 0 ? (
-          <div className={styles.emptyBox}>
-            <p>Belum ada laporan kerusakan yang tercatat saat ini.</p>
-            <Link href="/lapor" className={styles.btnPrimary}>
-              Buat Laporan Pertama
-            </Link>
-          </div>
+          <EmptyState
+            title="Belum Ada Laporan Masuk"
+            description="Saat ini belum ada laporan kerusakan fasilitas yang tercatat."
+            actionHref="/lapor"
+            actionLabel="Buat Laporan Pertama"
+          />
         ) : (
           <div className={styles.reportGrid}>
             {recentReports.map((laporan) => (
