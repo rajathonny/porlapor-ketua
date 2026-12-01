@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState } from "react";
 import {
   createKategoriAction,
   deleteKategoriAction,
@@ -52,13 +52,6 @@ export default function AdminKategoriManager({
     createKategoriAction,
     initialState
   );
-  const [nama, setNama] = useState("");
-
-  useEffect(() => {
-    if (createState.success) {
-      setNama("");
-    }
-  }, [createState]);
 
   return (
     <div className={styles.grid}>
@@ -68,7 +61,12 @@ export default function AdminKategoriManager({
           Nama kategori harus unik dan terdiri dari 3–30 huruf.
         </p>
 
-        <form action={createFormAction} className={styles.form} noValidate>
+        <form
+          key={createState.success ? `ok-${categories.length}` : "draft"}
+          action={createFormAction}
+          className={styles.form}
+          noValidate
+        >
           {createState.message && (
             <Alert variant={createState.success ? "success" : "error"}>
               {createState.message}
@@ -83,8 +81,9 @@ export default function AdminKategoriManager({
               id="nama-kategori"
               name="nama"
               type="text"
-              value={nama}
-              onChange={(e) => setNama(e.target.value)}
+              defaultValue={
+                createState.success ? "" : (createState.values?.nama ?? "")
+              }
               placeholder="Contoh: Jaringan & Wi-Fi"
               maxLength={30}
               className={styles.input}

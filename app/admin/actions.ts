@@ -159,6 +159,7 @@ export async function deleteKategoriAction(
   id: number,
   _prevState: KategoriActionState
 ): Promise<KategoriActionState> {
+  void _prevState;
   if (!(await isAdminAuthenticated())) {
     return {
       success: false,
